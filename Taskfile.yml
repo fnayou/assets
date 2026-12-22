@@ -1,0 +1,36 @@
+version: "3"
+
+# Every task runs its tools in a one-shot Docker container (scripts/toolbox.sh, podsync/template/render.sh);
+# the only local requirements are Docker and Task.
+
+tasks:
+  default:
+    silent: true
+    cmds:
+      - task --list
+
+  check:
+    desc: Run every check (assets and brand)
+    cmds:
+      - task: check:assets
+      - task: brand:check
+
+  check:assets:
+    desc: Check every asset type directory against its guidelines.yml
+    cmds:
+      - scripts/toolbox.sh python3 scripts/check_assets.py
+
+  brand:generate:
+    desc: Render brand/src and brand/data into brand/generated
+    cmds:
+      - scripts/toolbox.sh python3 scripts/brand_generate.py --generate
+
+  brand:check:
+    desc: Fail when brand/generated is stale or missing
+    cmds:
+      - scripts/toolbox.sh python3 scripts/brand_generate.py --check
+
+  podsync:render:
+    desc: "Render a podsync cover, e.g. task podsync:render -- --image IMG --title T --subtitle S --accent '#RRGGBB' --out OUT.png"
+    cmds:
+      - podsync/template/render.sh {{.CLI_ARGS}}

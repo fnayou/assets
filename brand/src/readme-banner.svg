@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img">
+  <title>{{NAME}}: {{TAGLINE}}</title>
+  <rect width="1200" height="300" fill="{{BASE}}"/>
+  <rect y="284" width="1200" height="16" fill="{{ACCENT}}"/>
+  <g transform="translate(70 70) scale(1.5)">
+    <rect x="30" y="8" width="58" height="58" rx="10" fill="{{SURFACE0}}" stroke="{{SURFACE2}}" stroke-width="4"/>
+    <rect x="19" y="19" width="58" height="58" rx="10" fill="{{SURFACE0}}" stroke="{{OVERLAY1}}" stroke-width="4"/>
+    <rect x="8" y="30" width="58" height="58" rx="10" fill="{{BASE}}" stroke="{{ACCENT}}" stroke-width="4"/>
+    <circle cx="25" cy="48" r="6" fill="{{ACCENT}}"/>
+    <path d="M14 80 L31 60 L42 72 L49 65 L60 80 Z" fill="{{ACCENT}}"/>
+  </g>
+  <path transform="translate(260 172)" fill="{{TEXT}}" d="{{OUTLINE:NAME:132}}"/>
+  <path transform="translate(264 226)" fill="{{SUBTEXT1}}" d="{{OUTLINE:TAGLINE:40}}"/>
+</svg>

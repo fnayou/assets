@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img">
+  <title>{{NAME}} social preview: {{PILLARS}}</title>
+  <rect width="1280" height="640" fill="{{CRUST}}"/>
+  <rect x="40" y="40" width="1200" height="560" rx="32" fill="{{BASE}}" stroke="{{SURFACE1}}" stroke-width="2"/>
+  <g transform="translate(86 86) scale(1.4)">
+    <rect x="30" y="8" width="58" height="58" rx="10" fill="{{SURFACE0}}" stroke="{{SURFACE2}}" stroke-width="4"/>
+    <rect x="19" y="19" width="58" height="58" rx="10" fill="{{SURFACE0}}" stroke="{{OVERLAY1}}" stroke-width="4"/>
+    <rect x="8" y="30" width="58" height="58" rx="10" fill="{{BASE}}" stroke="{{ACCENT}}" stroke-width="4"/>
+    <circle cx="25" cy="48" r="6" fill="{{ACCENT}}"/>
+    <path d="M14 80 L31 60 L42 72 L49 65 L60 80 Z" fill="{{ACCENT}}"/>
+  </g>
+  <path transform="translate(96 360)" fill="{{TEXT}}" d="{{OUTLINE:NAME:150}}"/>
+  <path transform="translate(100 420)" fill="{{SUBTEXT1}}" d="{{OUTLINE:TAGLINE:44}}"/>
+  <g fill="{{ACCENT}}">
+    <rect x="100" y="470" width="10" height="10" rx="2"/>
+    <path transform="translate(126 484)" d="{{OUTLINE:PILLARS.0:30}}"/>
+    <rect x="100" y="508" width="10" height="10" rx="2"/>
+    <path transform="translate(126 522)" d="{{OUTLINE:PILLARS.1:30}}"/>
+    <rect x="100" y="546" width="10" height="10" rx="2"/>
+    <path transform="translate(126 560)" d="{{OUTLINE:PILLARS.2:30}}"/>
+  </g>
+</svg>
