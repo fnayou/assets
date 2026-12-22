@@ -26,7 +26,7 @@ Every new cover starts from one of four styles in [`templates/`](templates). Eac
 | `framed` | bolchegeek | 30 px accent frame around a square image; title box and subtitle tag at bottom-left | accent from the image's logo; tag `#F2F2F2`, text white and `#141414` | Anton 140 px, IBM Plex Sans 95 px |
 | `blast` | blastlepeuple, blastlesportraits, blastlempirenajamaisprisfin | 30 px frame; title box at 75 % opacity growing upward from y=1170, one 140 px line at a time; tag under it | `#FC5244` frame and box, tag `#F1F1F1`, text `#2B2222` | Anton 128 px (any case), IBM Plex Sans 60 px |
 | `brush` | taachabchay | full-bleed photo; two-tone brush stroke near the top holding the title | brush `#FF5E73`, shadow `#BE2136`, title white | Waseem 240 px |
-| `pattern` | hadoutaarabiya, hadoutamasriya | arabesque tile background; title on the cream area, right edge at x=1392 | background cream `#FFF1E4`, title `#00C8D7`; hadoutamasriya recolors the tiles and title to the Egyptian flag (red `#CE1126`, black, gold `#C09300`) | Waseem 240 px |
+| `pattern` | hadoutaarabiya, hadoutamasriya, hadoutatorkiya | arabesque tile background; title on the cream area, right edge at x=1392 | background cream `#FFF1E4`, title `#00C8D7`; hadoutamasriya recolors the tiles and title to the Egyptian flag (red `#CE1126`, black, gold `#C09300`); hadoutatorkiya: Turkish flag (red `#E30A17` in three shades) | Waseem 240 px |
 
 Render a cover with `task podsync:render`. `--svg` also writes the filled, editable SVG next to the PNG, ready for `sources/`:
 
@@ -47,6 +47,7 @@ A title too wide for its box stops the render with `is too wide`. In the blast s
 | bolchegeek | [`sources/bolchegeek.svg`](sources/bolchegeek.svg) | the `framed` style and the channel's profile picture |
 | hadoutaarabiya | [`sources/hadoutaarabiya.svg`](sources/hadoutaarabiya.svg) | the `pattern` style |
 | hadoutamasriya | [`sources/hadoutamasriya.svg`](sources/hadoutamasriya.svg) | the `pattern` style, over its background recolored to the Egyptian flag |
+| hadoutatorkiya | [`sources/hadoutatorkiya.svg`](sources/hadoutatorkiya.svg) | the `pattern` style, over its background recolored to the Turkish flag |
 | sadma, salam | [`sources/sadma.svg`](sources/sadma.svg), [`sources/salam.svg`](sources/salam.svg) | the published cover with its title erased, title as live Diwan Thuluth text |
 | sassayassoussou, taachabchay | [`sources/sassayassoussou.svg`](sources/sassayassoussou.svg), [`sources/taachabchay.svg`](sources/taachabchay.svg) | the original Figma file: clean photo, boxes, brush shapes, live text |
 | the 3 blast covers | none | their title box is see-through, so the picture under it survives only in the original artwork |
