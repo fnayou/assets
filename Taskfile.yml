@@ -1,6 +1,6 @@
 version: "3"
 
-# Every task runs its tools in a one-shot Docker container (scripts/toolbox.sh, podsync/template/render.sh);
+# Every task runs its tools in a one-shot Docker container (scripts/toolbox.sh, podsync/templates/render.sh);
 # the only local requirements are Docker and Task.
 
 tasks:
@@ -31,6 +31,6 @@ tasks:
       - scripts/toolbox.sh python3 scripts/brand_generate.py --check
 
   podsync:render:
-    desc: "Render a podsync cover, e.g. task podsync:render -- --image IMG --title T --subtitle S --accent '#RRGGBB' --out OUT.png"
+    desc: "Render a podsync cover, e.g. task podsync:render -- --style framed --image IMG --title T --subtitle S --accent ABC --out OUT.png"
     cmds:
-      - podsync/template/render.sh {{.CLI_ARGS}}
+      - podsync/templates/render.sh {{.CLI_ARGS}}

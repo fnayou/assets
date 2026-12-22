@@ -3,7 +3,9 @@
 
 An asset type directory is any top-level directory that is not tooling (see TOOLING).
 Each one needs a README.md and a guidelines.yml; each file at its top level must match
-the `files` rules. Subdirectories such as template/ are not assets and are skipped.
+the `files` rules. Subdirectories such as templates/ and sources/ are not assets; when
+guidelines.yml names them, templates must hold a cover.svg and sources must be SVGs named
+after an asset.
 
 Run through the toolbox: scripts/toolbox.sh python3 scripts/check_assets.py
 """
@@ -12,6 +14,7 @@ from __future__ import annotations
 
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import yaml
@@ -57,9 +60,39 @@ def check_guidelines(rules: object, type_dir: Path) -> list[str]:
             problems.append(f"titles.{key}: unknown key, use main or second")
         elif value not in TITLE_WORDS:
             problems.append(f"titles.{key}: must be required, optional or none")
-    template = rules.get("template")
-    if template is not None and not (isinstance(template, str) and (type_dir / template).is_file()):
-        problems.append(f"template: {template!r} is not a file in {type_dir.name}/")
+    templates = rules.get("templates")
+    if templates is not None:
+        if not isinstance(templates, dict) or not templates:
+            problems.append("templates: must map each style name to its folder")
+        else:
+            for style, folder in templates.items():
+                if not (isinstance(folder, str) and (type_dir / folder / "cover.svg").is_file()):
+                    problems.append(f"templates.{style}: {folder!r} has no cover.svg in {type_dir.name}/")
+    sources = rules.get("sources")
+    if sources is not None and not (isinstance(sources, str) and (type_dir / sources).is_dir()):
+        problems.append(f"sources: {sources!r} is not a folder in {type_dir.name}/")
+    return problems
+
+
+def check_sources(type_dir: Path, folder: str, assets: set[str]) -> list[str]:
+    """Each source is an SVG named after an asset of the type, with a viewBox."""
+    problems = []
+    for path in sorted((type_dir / folder).iterdir()):
+        if path.name.startswith("."):
+            continue
+        where = f"{folder}/{path.name}"
+        if path.suffix != ".svg":
+            problems.append(f"{where}: sources hold SVG files only")
+        elif path.stem not in assets:
+            problems.append(f"{where}: no asset named {path.stem}")
+        else:
+            try:
+                root = ET.parse(path).getroot()
+            except ET.ParseError as error:
+                problems.append(f"{where}: not valid XML ({error})")
+                continue
+            if not root.tag.endswith("svg") or not root.get("viewBox"):
+                problems.append(f"{where}: needs an svg root with a viewBox")
     return problems
 
 
@@ -99,10 +132,14 @@ def main() -> int:
             rule_problems = check_guidelines(rules, type_dir)
             problems += [f"guidelines.yml: {p}" for p in rule_problems]
             if not rule_problems:
+                assets = set()
                 for path in sorted(type_dir.iterdir()):
                     if path.is_file() and not path.name.startswith(".") and path.name not in NOT_ASSETS:
                         count += 1
+                        assets.add(path.stem)
                         problems += [f"{path.name}: {p}" for p in check_file(path, rules["files"])]
+                if rules.get("sources"):
+                    problems += check_sources(type_dir, rules["sources"], assets)
         if problems:
             failed = True
             for problem in problems:

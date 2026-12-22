@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Podsync cover template: 1400 x 1400, framed main image, title box, subtitle tag.
-  render.py fills the {{PLACEHOLDERS}}; open this file in any SVG editor to change the layout.
+  style.py fills the double-brace tokens through ../render.py; open this file in any SVG editor to change the layout.
 -->
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
      width="1400" height="1400" viewBox="0 0 1400 1400">
@@ -15,7 +15,7 @@
 
   <!-- Main image: square, cropped to fill -->
   <image id="main-image" x="30" y="30" width="1340" height="1340"
-         preserveAspectRatio="xMidYMid slice" xlink:href="{{IMAGE}}" href="{{IMAGE}}"/>
+         preserveAspectRatio="xMidYMid slice" xlink:href="{{IMAGE}}"/>
 
   <!-- Title box: bottom-left, 75 px from the left edge, width fits the text -->
   <rect id="title-box" x="75" y="995" width="{{TITLE_BOX_WIDTH}}" height="200" fill="{{ACCENT}}"/>

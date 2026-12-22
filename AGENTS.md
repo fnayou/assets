@@ -4,7 +4,7 @@ Personal images and covers that other repositories load through `https://raw.git
 
 ## Layout
 
-- **Asset type directories** (`podsync/`, ...): each has a `README.md` with its guidelines, a `guidelines.yml` with the rules `task check` enforces, and optionally a `template/`. The `guidelines.yml` keys are described in the root `README.md`.
+- **Asset type directories** (`podsync/`, ...): each has a `README.md` with its guidelines, a `guidelines.yml` with the rules `task check` enforces, and optionally `templates/` (one folder per style) and `sources/` (an editable SVG per asset). The `guidelines.yml` keys are described in the root `README.md`.
 - **Tooling directories**: `brand/` (this repository's own logo and banner), `fonts/` (shared fonts), `scripts/`. `scripts/check_assets.py` lists them in `TOOLING`; every other top-level directory is checked as an asset type.
 
 ## Working rules
@@ -20,5 +20,5 @@ Read the type's `README.md` and `guidelines.yml`, and its `AGENTS.md` when it ha
 ## Adding an asset type
 
 1. Create `<type>/` with a `README.md` (usage, colors, titles, size, format, layout) and a `guidelines.yml`, asking the user for every rule the request leaves open.
-2. Add a `template/` only when new assets of this type should share a frame; render it in a one-shot container as `podsync/template/render.sh` does.
+2. Add `templates/<style>/` only when new assets of this type should share a layout; render it in a one-shot container as `podsync/templates/render.sh` does.
 3. Add the type to the table in the root `README.md`, then run `task check`.

@@ -8,37 +8,59 @@ https://raw.githubusercontent.com/fnayou/assets/master/podsync/<id>.png
 
 The measurable rules (name, format, size) are in [`guidelines.yml`](guidelines.yml) and checked by `task check`.
 
-## Guidelines
+## Rules for every cover
 
 | | Rule |
 |---|---|
 | File | `<id>.png`, where `<id>` is the feed id: lower case letters and digits only |
 | Format | PNG, RGB |
 | Size | 1400 x 1400 px, square |
-| Main color | One accent per cover, taken from the main image's logo so the frame matches it (Bolchegeek: `#C20605`) |
-| Second color | `#F2F2F2`, the subtitle tag |
-| Main title | Required. The podcast name in upper case Latin letters, white on the accent |
-| Second title | Required. A short tag such as `YT`, dark (`#141414`) on the second color |
-| Typography | Main title in Anton, second title in IBM Plex Sans Regular, both from [`fonts/`](../fonts); the blast covers use the same two fonts |
-| Main image | Square, 1400 px or more. For a YouTube channel, the channel's profile picture |
+| Source | An editable SVG in [`sources/`](sources), named `<id>.svg`, whenever the cover's images allow it |
 
-## Layout
+## Styles
 
-[`template/cover.svg`](template/cover.svg) is the frame every new cover starts from:
+Every new cover starts from one of four styles in [`templates/`](templates). Each style folder holds a `cover.svg` (the layout) and a `style.py` (its options).
 
-- a 30 px border in the main color around the main image, cropped to a square;
-- the title box at bottom-left, 75 px from the left edge, sized to the title;
-- the subtitle tag directly under it.
+| Style | Covers | Layout | Colors | Fonts |
+|---|---|---|---|---|
+| `framed` | bolchegeek | 30 px accent frame around a square image; title box and subtitle tag at bottom-left | accent from the image's logo; tag `#F2F2F2`, text white and `#141414` | Anton 140 px, IBM Plex Sans 95 px |
+| `blast` | blastlepeuple, blastlesportraits, blastlempirenajamaisprisfin | 30 px frame; title box at 75 % opacity growing upward from y=1170, one 140 px line at a time; tag under it | `#FC5244` frame and box, tag `#F1F1F1`, text `#2B2222` | Anton 128 px (any case), IBM Plex Sans 60 px |
+| `brush` | taachabchay | full-bleed photo; two-tone brush stroke near the top holding the title | brush `#FF5E73`, shadow `#BE2136`, title white | Waseem 240 px |
+| `pattern` | hadoutaarabiya | arabesque tile background; title on the cream area, right edge at x=1392 | background cream `#FFF1E4`, title `#00C8D7` | Waseem 240 px |
 
-[`template/render.sh`](template/render.sh) fills the template and writes the PNG in a one-shot Docker container:
+Render a cover with `task podsync:render`. `--svg` also writes the filled, editable SVG next to the PNG, ready for `sources/`:
 
 ```sh
-task podsync:render -- --image avatar.jpg --title BOLCHEGEEK --subtitle YT --accent '#C20605' --out podsync/bolchegeek.png
+task podsync:render -- --style framed --image avatar.jpg --title BOLCHEGEEK --subtitle YT --accent '#C20605' --out bolchegeek.png --svg
+task podsync:render -- --style blast --image art.png --title 'LE PEUPLE A|SES RAISONS' --out blastlepeuple.png --svg
+task podsync:render -- --style brush --image photo.jpg --title 'تعاشَّب شاي' --out taachabchay.png --svg
+task podsync:render -- --style pattern --title 'حدوتة عربية' --out hadoutaarabiya.png --svg
+task podsync:render -- --style blast --help   # a style's options and defaults
 ```
 
-A title too wide for the frame stops the render with `is too wide`.
+A title too wide for its box stops the render with `is too wide`. In the blast style, `|` breaks the title into lines.
 
-Covers made before the template (the Arabic and blast covers) keep their own style.
+## Sources
+
+| Cover | Source | Rebuilt from |
+|---|---|---|
+| bolchegeek | [`sources/bolchegeek.svg`](sources/bolchegeek.svg) | the `framed` style and the channel's profile picture |
+| hadoutaarabiya | [`sources/hadoutaarabiya.svg`](sources/hadoutaarabiya.svg) | the `pattern` style |
+| sadma, salam | [`sources/sadma.svg`](sources/sadma.svg), [`sources/salam.svg`](sources/salam.svg) | the published cover with its title erased, title as live Diwan Thuluth text |
+| sassayassoussou, taachabchay | [`sources/sassayassoussou.svg`](sources/sassayassoussou.svg), [`sources/taachabchay.svg`](sources/taachabchay.svg) | the original Figma file: clean photo, boxes, brush shapes, live text |
+| the 3 blast covers | none | their title box is see-through, so the picture under it survives only in the original artwork |
+
+Text in a source stays live: open it in Figma, Inkscape or any SVG editor, change it, and export a 1400 x 1400 PNG.
+
+## Fonts
+
+| Font | Used by | Where it comes from |
+|---|---|---|
+| Anton, IBM Plex Sans | `framed`, `blast` | [`fonts/`](../fonts), SIL Open Font License |
+| IBM Plex Sans Arabic | sassayassoussou tag | [`fonts/`](../fonts), SIL Open Font License |
+| Waseem | `brush`, `pattern` | ships with macOS; `render.sh` copies it from this Mac into the container, and never commits it |
+| Diwan Thuluth | sadma, salam | ships with macOS |
+| ATF Beisan ExtraBold | sassayassoussou title | commercial; install it to edit that title, otherwise the source falls back to IBM Plex Sans Arabic |
 
 ## Changing a cover
 
