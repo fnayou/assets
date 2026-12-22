@@ -6,8 +6,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
      width="1400" height="1400" viewBox="0 0 1400 1400">
   <style>
-    .title    { font-family: 'Barlow Condensed'; font-weight: bold; font-size: 165px; fill: #FFFFFF; }
-    .subtitle { font-family: 'Barlow Condensed'; font-weight: bold; font-size: 95px;  fill: #141414; }
+    .title    { font-family: 'Anton'; font-weight: normal; font-size: 140px; fill: #FFFFFF; }
+    .subtitle { font-family: 'IBM Plex Sans'; font-weight: normal; font-size: 95px; fill: #141414; }
   </style>
 
   <!-- Frame: 30 px accent border around the main image -->
@@ -19,9 +19,9 @@
 
   <!-- Title box: bottom-left, 75 px from the left edge, width fits the text -->
   <rect id="title-box" x="75" y="995" width="{{TITLE_BOX_WIDTH}}" height="200" fill="{{ACCENT}}"/>
-  <text id="title" class="title" x="115" y="1152">{{TITLE}}</text>
+  <text id="title" class="title" x="115" y="1155">{{TITLE}}</text>
 
   <!-- Subtitle tag: light box directly under the title box -->
   <rect id="subtitle-box" x="75" y="1195" width="{{SUBTITLE_BOX_WIDTH}}" height="120" fill="#F2F2F2"/>
-  <text id="subtitle" class="subtitle" x="101" y="1286">{{SUBTITLE}}</text>
+  <text id="subtitle" class="subtitle" x="101" y="1288">{{SUBTITLE}}</text>
 </svg>

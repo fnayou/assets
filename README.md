@@ -61,4 +61,4 @@ This repository's own logo, banner and social preview live in [`brand/`](brand):
 
 ## License
 
-My own work in this repository is under the [MIT License](LICENSE). Some covers include third-party logos or photos, such as a channel's profile picture; those stay with their owners. Barlow Condensed is under the [SIL Open Font License](fonts/OFL.txt).
+My own work in this repository is under the [MIT License](LICENSE). Some covers include third-party logos or photos, such as a channel's profile picture; those stay with their owners. The fonts in [`fonts/`](fonts) are under the SIL Open Font License: [Anton](fonts/Anton-OFL.txt), [Barlow Condensed](fonts/BarlowCondensed-OFL.txt), [IBM Plex Sans](fonts/IBMPlexSans-OFL.txt).

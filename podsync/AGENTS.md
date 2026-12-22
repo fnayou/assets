@@ -37,4 +37,4 @@ The URL ends in a size such as `=s900-c-k-...`. Change `s900` to `s1400` to down
 
 ## Changing the template
 
-The layout lives in `template/cover.svg`; `template/render.py` holds the matching font sizes and box padding as constants. Change both together, render a cover and review it as in step 3. The font is `fonts/BarlowCondensed-Bold.ttf` at the repository root, shared with the brand artwork. Any replacement font must carry a licence that allows redistribution, because it is committed and copied into the container.
+The layout lives in `template/cover.svg`; `template/render.py` holds the matching font sizes and box padding as constants. Change both together, render a cover and review it as in step 3. The fonts are `fonts/Anton-Regular.ttf` (title) and `fonts/IBMPlexSans-Regular.ttf` (subtitle) at the repository root. Any replacement font must carry a licence that allows redistribution, because it is committed and copied into the container.

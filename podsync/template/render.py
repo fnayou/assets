@@ -15,20 +15,20 @@ from xml.sax.saxutils import escape
 from PIL import Image, ImageFont
 
 HERE = Path(__file__).resolve().parent
-FONT = HERE.parents[1] / "fonts" / "BarlowCondensed-Bold.ttf"
+FONTS = HERE.parents[1] / "fonts"
 SIZE = 1400
 
-# Must match cover.svg: font sizes and the text's left padding inside each box.
-TITLE_SIZE, TITLE_PAD = 165, 40
-SUBTITLE_SIZE, SUBTITLE_PAD = 95, 26
+# Must match cover.svg: fonts, font sizes and the text's left padding inside each box.
+TITLE_FONT, TITLE_SIZE, TITLE_PAD = FONTS / "Anton-Regular.ttf", 140, 40
+SUBTITLE_FONT, SUBTITLE_SIZE, SUBTITLE_PAD = FONTS / "IBMPlexSans-Regular.ttf", 95, 26
 BOX_LEFT = 75
 MAX_BOX_RIGHT = SIZE - BOX_LEFT  # keep the same margin on the right
 
 MIME = {"JPEG": "image/jpeg", "PNG": "image/png", "WEBP": "image/webp", "GIF": "image/gif"}
 
 
-def box_width(text: str, size: int, pad: int, what: str) -> int:
-    width = round(ImageFont.truetype(str(FONT), size).getlength(text)) + 2 * pad
+def box_width(text: str, font: Path, size: int, pad: int, what: str) -> int:
+    width = round(ImageFont.truetype(str(font), size).getlength(text)) + 2 * pad
     if BOX_LEFT + width > MAX_BOX_RIGHT:
         sys.exit(f"{what} {text!r} is too wide ({width}px, max {MAX_BOX_RIGHT - BOX_LEFT}px): shorten it")
     return width
@@ -63,8 +63,8 @@ def main() -> None:
         "IMAGE": data_uri(a.image),
         "TITLE": escape(a.title),
         "SUBTITLE": escape(a.subtitle),
-        "TITLE_BOX_WIDTH": str(box_width(a.title, TITLE_SIZE, TITLE_PAD, "title")),
-        "SUBTITLE_BOX_WIDTH": str(box_width(a.subtitle, SUBTITLE_SIZE, SUBTITLE_PAD, "subtitle")),
+        "TITLE_BOX_WIDTH": str(box_width(a.title, TITLE_FONT, TITLE_SIZE, TITLE_PAD, "title")),
+        "SUBTITLE_BOX_WIDTH": str(box_width(a.subtitle, SUBTITLE_FONT, SUBTITLE_SIZE, SUBTITLE_PAD, "subtitle")),
     }.items():
         svg = svg.replace("{{" + key + "}}", value)
 

@@ -19,7 +19,7 @@ The measurable rules (name, format, size) are in [`guidelines.yml`](guidelines.y
 | Second color | `#F2F2F2`, the subtitle tag |
 | Main title | Required. The podcast name in upper case Latin letters, white on the accent |
 | Second title | Required. A short tag such as `YT`, dark (`#141414`) on the second color |
-| Typography | Barlow Condensed Bold, from [`fonts/`](../fonts) |
+| Typography | Main title in Anton, second title in IBM Plex Sans Regular, both from [`fonts/`](../fonts); the blast covers use the same two fonts |
 | Main image | Square, 1400 px or more. For a YouTube channel, the channel's profile picture |
 
 ## Layout
