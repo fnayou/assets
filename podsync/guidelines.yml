@@ -1,0 +1,20 @@
+# Rules for the files in podsync/. Keys are described in the root README.md;
+# prose, layout and examples are in podsync/README.md.
+usage: Podcast cover for a podsync feed, one file per feed.
+
+files:
+  name: "^[a-z0-9]+$" # the feed id
+  extension: .png
+  format: PNG
+  width: 1400
+  height: 1400
+
+colors:
+  main: per-asset # sampled from the main image's logo, e.g. bolchegeek #C20605
+  second: "#F2F2F2" # subtitle tag
+
+titles:
+  main: required # podcast name, upper case Latin letters
+  second: required # short tag, e.g. YT
+
+template: template/cover.svg

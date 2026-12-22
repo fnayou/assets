@@ -15,7 +15,7 @@ from xml.sax.saxutils import escape
 from PIL import Image, ImageFont
 
 HERE = Path(__file__).resolve().parent
-FONT = HERE / "fonts" / "BarlowCondensed-Bold.ttf"
+FONT = HERE.parents[1] / "fonts" / "BarlowCondensed-Bold.ttf"
 SIZE = 1400
 
 # Must match cover.svg: font sizes and the text's left padding inside each box.

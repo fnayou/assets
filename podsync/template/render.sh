@@ -3,7 +3,7 @@
 # Usage: render.sh --image IMG --title TITLE --subtitle SUBTITLE --accent '#RRGGBB' --out OUT.png
 set -euo pipefail
 
-here="$(cd "$(dirname "$0")" && pwd)"
+repo="$(cd "$(dirname "$0")/../.." && pwd)"
 image="" out="" args=()
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -23,10 +23,10 @@ out_dir="$(cd "$(dirname "$out")" && pwd)"
 
 docker run --rm \
   -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" -e OUT_NAME="$(basename "$out")" \
-  -v "$here:/template:ro" -v "$image_dir:/in:ro" -v "$out_dir:/out" \
+  -v "$repo:/repo:ro" -v "$image_dir:/in:ro" -v "$out_dir:/out" \
   alpine:3.21 sh -euc '
     apk add --no-cache -q python3 py3-pillow rsvg-convert fontconfig >/dev/null
-    mkdir -p /usr/share/fonts/cover && cp /template/fonts/*.ttf /usr/share/fonts/cover/ && fc-cache -f >/dev/null
-    python3 /template/render.py "$@"
+    mkdir -p /usr/share/fonts/repo && cp /repo/fonts/*.ttf /usr/share/fonts/repo/ && fc-cache -f >/dev/null
+    python3 /repo/podsync/template/render.py "$@"
     chown "$HOST_UID:$HOST_GID" "/out/$OUT_NAME"' render \
   --image "/in/$(basename "$image")" --out "/out/$(basename "$out")" ${args[@]+"${args[@]}"}

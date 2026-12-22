@@ -1,0 +1,9 @@
+{
+  "name": "assets",
+  "tagline": "Images and templates for my other repositories",
+  "pillars": [
+    "One directory per asset type",
+    "Guidelines checked by task check",
+    "Templates rendered in Docker"
+  ]
+}
