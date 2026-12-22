@@ -1,6 +1,6 @@
 # Assets
 
-Personal images and covers that other repositories load through `https://raw.githubusercontent.com/fnayou/assets/master/<type>/<file>`. The repository is public: keep secrets and private data out of it.
+Personal images and covers that other repositories load through `https://raw.githubusercontent.com/fnayou/assets/main/<type>/<file>`. The repository is public: keep secrets and private data out of it.
 
 ## Layout
 

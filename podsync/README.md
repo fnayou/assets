@@ -3,7 +3,7 @@
 Podcast covers for [podsync](https://github.com/mxpv/podsync) feeds, one file per feed. A feed reads its cover through the raw URL:
 
 ```text
-https://raw.githubusercontent.com/fnayou/assets/master/podsync/<id>.png
+https://raw.githubusercontent.com/fnayou/assets/main/podsync/<id>.png
 ```
 
 The measurable rules (name, format, size) are in [`guidelines.yml`](guidelines.yml) and checked by `task check`.
