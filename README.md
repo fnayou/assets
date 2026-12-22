@@ -9,7 +9,7 @@ My own images, icons and covers, kept public so my other repositories, public or
 Load a file through its raw address:
 
 ```text
-https://raw.githubusercontent.com/fnayou/assets/master/<type>/<file>
+https://raw.githubusercontent.com/fnayou/assets/main/<type>/<file>
 ```
 
 Renaming or deleting a file breaks whatever displays it.
