@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Podsync cover, blast style: 1400 x 1400, 30 px accent frame, see-through title box and a light tag at bottom-left.
+  style.py fills the double-brace tokens through ../render.py; open this file in any SVG editor to change the layout.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1400" height="1400" viewBox="0 0 1400 1400">
+  <style>
+    .title { font-family: 'Anton'; font-size: 128px; fill: {{INK}}; }
+    .tag   { font-family: 'IBM Plex Sans'; font-size: 60px; fill: {{INK}}; }
+  </style>
+
+  <!-- Frame: 30 px accent border around the main image -->
+  <rect id="frame" x="0" y="0" width="1400" height="1400" fill="{{ACCENT}}"/>
+
+  <!-- Main image: square, cropped to fill -->
+  <image id="main-image" x="30" y="30" width="1340" height="1340"
+         preserveAspectRatio="xMidYMid slice" xlink:href="{{IMAGE}}"/>
+
+  <!-- Title box: accent at 75 % opacity, left edge x=72, bottom edge y=1170, grows upward one 140 px line at a time -->
+  <rect id="title-box" x="72" y="{{TITLE_BOX_Y}}" width="{{TITLE_BOX_WIDTH}}" height="{{TITLE_BOX_HEIGHT}}"
+        fill="{{ACCENT}}" fill-opacity="0.75"/>
+  <text id="title" class="title">{{TITLE_LINES}}</text>
+
+  <!-- Tag: light box directly under the title box -->
+  <rect id="tag-box" x="72" y="1170" width="{{TAG_BOX_WIDTH}}" height="122" fill="#F1F1F1"/>
+  <text id="tag" class="tag" x="98" y="1255">{{TAG}}</text>
+</svg>

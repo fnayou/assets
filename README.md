@@ -18,7 +18,7 @@ Renaming or deleting a file breaks whatever displays it.
 
 | Directory | Contents | Template |
 |---|---|---|
-| [`podsync/`](podsync) | Podcast covers, one per podsync feed | [`template/cover.svg`](podsync/template/cover.svg) |
+| [`podsync/`](podsync) | Podcast covers, one per podsync feed | 4 styles in [`templates/`](podsync/templates), editable SVGs in [`sources/`](podsync/sources) |
 
 Each asset type directory holds:
 
@@ -26,7 +26,8 @@ Each asset type directory holds:
 <type>/
 ├── README.md        # guidelines: usage, colors, titles, size, format, layout
 ├── guidelines.yml   # the measurable rules, checked by `task check`
-├── template/        # optional: frame and renderer for new assets
+├── templates/       # optional: one folder per style, to make new assets
+├── sources/         # optional: an editable SVG per asset
 └── <assets>
 ```
 
@@ -41,7 +42,8 @@ Each asset type directory holds:
 | `files.width`, `files.height` | Size in pixels; leave out when sizes vary | every file |
 | `colors.main`, `colors.second` | `#RRGGBB`, `per-asset` or `none` | value |
 | `titles.main`, `titles.second` | `required`, `optional` or `none` | value |
-| `template` | Template path inside the directory | file exists |
+| `templates` | Style name to template folder inside the directory | each holds a `cover.svg` |
+| `sources` | Folder of editable SVG sources inside the directory | each is an SVG named after an asset |
 
 ## Tasks
 
@@ -53,7 +55,7 @@ The tasks need [Task](https://taskfile.dev) and Docker: every tool runs in a one
 | `task check:assets` | Checks each asset type directory against its `guidelines.yml` |
 | `task brand:generate` | Renders `brand/src` and `brand/data` into `brand/generated` |
 | `task brand:check` | Fails when `brand/generated` is stale |
-| `task podsync:render -- ...` | Renders a podsync cover from its template |
+| `task podsync:render -- --style ...` | Renders a podsync cover from one of its styles |
 
 ## Brand
 

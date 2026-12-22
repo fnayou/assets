@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Podsync cover, pattern style: 1400 x 1400 tiled arabesque background with a title in Waseem on the cream area (hadoutaarabiya).
+  background.png is hadoutaarabiya with its title erased. style.py fills the double-brace tokens through ../render.py.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1400" height="1400" viewBox="0 0 1400 1400">
+  <image id="background" x="0" y="0" width="1400" height="1400"
+         preserveAspectRatio="xMidYMid slice" xlink:href="{{BACKGROUND}}"/>
+
+  <!-- Title: Waseem 240 px on the cream area, right edge at x=1392, baseline y=700 -->
+  <text id="title" x="1392" y="700" font-family="Waseem" font-size="240" fill="{{INK}}" text-anchor="end">{{TITLE}}</text>
+</svg>

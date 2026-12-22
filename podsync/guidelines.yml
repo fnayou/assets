@@ -1,5 +1,5 @@
 # Rules for the files in podsync/. Keys are described in the root README.md;
-# prose, layout and examples are in podsync/README.md.
+# prose, styles and examples are in podsync/README.md.
 usage: Podcast cover for a podsync feed, one file per feed.
 
 files:
@@ -10,11 +10,17 @@ files:
   height: 1400
 
 colors:
-  main: per-asset # sampled from the main image's logo, e.g. bolchegeek #C20605
-  second: "#F2F2F2" # subtitle tag
+  main: per-asset # set by the cover's style, see README.md
+  second: per-asset
 
 titles:
-  main: required # podcast name, upper case Latin letters
-  second: required # short tag, e.g. YT
+  main: required
+  second: optional # framed and blast covers have one; brush and pattern covers do not
 
-template: template/cover.svg
+templates:
+  framed: templates/framed
+  blast: templates/blast
+  brush: templates/brush
+  pattern: templates/pattern
+
+sources: sources # editable SVG per cover, named after the cover
